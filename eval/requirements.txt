@@ -1,0 +1,6 @@
+mlflow
+ragas
+httpx
+pandas
+langchain-community
+langchain-ollama

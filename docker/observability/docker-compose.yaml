@@ -1,0 +1,30 @@
+services:
+  lgtm:
+    image: grafana/otel-lgtm:0.11.11
+    container_name: obs-lgtm
+    ports:
+      - "3000:3000"   # Grafana UI
+      - "4317:4317"   # OTLP gRPC ingest
+      - "4318:4318"   # OTLP HTTP ingest
+    environment:
+      # Anonymous access — no login during workshop
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: "Admin"
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      # Higher retention so a morning's workshop sessions are preserved
+      ENABLE_LOGS_OTLP: "true"
+    volumes:
+      # Persistent storage so data survives container restarts
+      - lgtm-data:/data
+      # Custom dashboards loaded at startup
+      - ./dashboards:/otel-lgtm/grafana/conf/provisioning/dashboards/custom:ro
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+    restart: unless-stopped
+
+volumes:
+  lgtm-data:
