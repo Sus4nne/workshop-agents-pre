@@ -44,6 +44,13 @@ docker compose -f docker/rag/docker-compose.yaml ps
 - Ollama API: `http://localhost:11434`
 - Grafana UI: `http://localhost:3000` (no login required)
 
+### Stopping services
+To stop the services, run:
+``` shell
+docker compose -f docker/rag/docker-compose.yaml down
+docker compose -f docker/observability/docker-compose.yaml down
+```
+
 ## 4. Pull the embedding model in Ollama
 Make sure you have the Ollama container running. Pull the embedding model:
 ``` shell
@@ -58,6 +65,7 @@ It is a multilingual embedding model that works well for English and Dutch, whic
 ## 5. API keys
 ### Get a Cohere API key (free trial available)
 The backend uses Cohere's Rerank model for re-ranking. You can sign up for a free trial API key at [Cohere's website](https://dashboard.cohere.com/welcome/register).
+Safe the API key for later, you'll need to add it to the backend configuration.
 
 ### API keys for LLM API
 AI agents need access to an LLM API. We will use Azure Foundry's AI services. You have two options:
